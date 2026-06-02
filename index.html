@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Extractor - ExtractordePDF</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">📄</span>
+                <span>PDF Extractor</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="btn-explorar">
+                    📁 Explorar Archivos
+                </button>
+                <button class="btn btn-save" id="btn-guardar-todos">
+                    💾 Guardar Todos los TXT
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+            <div class="drop-icon">📂</div>
+            <h2>Arrastra archivos PDF aquí</h2>
+            <p>o haz clic para seleccionar archivos</p>
+            <input type="file" id="file-input" accept=".pdf" multiple>
+        </div>
+
+        <!-- File List -->
+        <div class="file-list" id="file-list" style="display: none;">
+            <div class="file-list-header">
+                <h3>📋 Archivos Cargados</h3>
+                <span class="file-count" id="file-count">0 archivos</span>
+            </div>
+            <div id="file-items"></div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section" id="preview-section">
+            <div class="preview-header">
+                <span id="preview-title">Vista Previa</span>
+                <button class="btn btn-save" id="btn-guardar-uno">💾 Guardar TXT</button>
+            </div>
+            
+            <div class="preview-container">
+                <!-- PDF Preview -->
+                <div class="preview-pdf" id="preview-pdf-panel">
+                    <div class="preview-panel-header">
+                        <span>📄 PDF Original</span>
+                        <div class="pdf-controls">
+                            <button class="btn-page" id="btn-prev-page">◀</button>
+                            <span class="page-indicator" id="page-indicator">1 / 1</span>
+                            <button class="btn-page" id="btn-next-page">▶</button>
+                        </div>
+                    </div>
+                    <div class="pdf-canvas-container" id="pdf-canvas-container">
+                        <canvas id="pdf-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Resizable Divider -->
+                <div class="resizer" id="resizer"></div>
+
+                <!-- Text Preview -->
+                <div class="preview-text" id="preview-text-panel">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Buscar en el texto...">
+                    </div>
+                    <div class="preview-panel-header">
+                        <span>✍️ Texto Extraído</span>
+                    </div>
+                    <div class="text-scroll-container">
+                        <div class="text-content" id="text-content">
+                            <p>Selecciona un archivo para ver el texto extraído</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="stats-bar" style="display: none;">
+            <div class="stat-item">
+                <div class="stat-value" id="stat-files">0</div>
+                <div class="stat-label">Archivos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-pages">0</div>
+                <div class="stat-label">Total Páginas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-characters">0</div>
+                <div class="stat-label">Caracteres</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-avg">0</div>
+                <div class="stat-label">Promedio/Página</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Procesando archivos...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Configure PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    
+    <!-- Main Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

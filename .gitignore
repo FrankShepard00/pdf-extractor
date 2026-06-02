@@ -1,0 +1,15 @@
+# Carpetas de contenido (excluye todo dentro excepto .gitkeep)
+pdfs/*
+txt_limpios/*
+
+# Excepciones - permite archivos .gitkeep
+!pdfs/.gitkeep
+!txt_limpios/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
